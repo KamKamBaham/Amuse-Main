@@ -1,0 +1,126 @@
+project: Submersive
+description: "Maps output types to required data sources for reuse and generation"
+created: "2026-03-05"
+
+outputs:
+  # CURRENT OUTPUT (already created)
+  deck_slides:
+    format: "HTML/PDF (26 original + 6 proposed refined slides)"
+    file: "analysis/submersive/deck-viewer.html"
+    status: "Complete (proposed slides refined 2026-03-05)"
+    required_data:
+      - submersive-timeline.yaml (GTM Spine table + phase descriptions)
+      - submersive-business.yaml (Founding membership tiers + revenue model)
+      - submersive-strategy.yaml (Five Ingredients framework)
+    optional_data:
+      - submersive-team.yaml (Contact info for intro slides)
+    refresh_trigger: "After call/decision that affects timeline, tiers, or strategy"
+
+  # FUTURE OUTPUTS (to be created)
+  one_pager_presale:
+    format: "PDF (1-2 pages)"
+    purpose: "Quick brief for outreach, partner intros, media"
+    required_data:
+      - submersive-timeline.yaml (Phase windows, critical dates)
+      - submersive-business.yaml (Founding tiers, pricing, revenue potential)
+      - submersive-strategy.yaml (Brand positioning, content pillars)
+    optional_data:
+      - submersive-team.yaml (Team + advisors)
+    refresh_trigger: "After major messaging or timeline update"
+
+  implementation_playbook:
+    format: "Markdown doc (15-20 pages)"
+    purpose: "Detailed execution guide for Submersive internal team"
+    required_data:
+      - submersive-timeline.yaml (All phases, dependencies, critical path)
+      - submersive-strategy.yaml (Who leads each ingredient, phase alignment)
+      - submersive-tech-stack.yaml (Complete specs, data flows, setup sequence)
+      - submersive-team.yaml (RACI matrix — who does what)
+    sections:
+      - "GTM Spine overview"
+      - "Phase-by-phase breakdown with deliverables"
+      - "Tech stack setup guide"
+      - "Role assignments and dependencies"
+      - "Success metrics by phase"
+      - "Risk mitigations"
+    refresh_trigger: "After scope changes or milestone completion"
+
+  investor_spec_sheet:
+    format: "PDF (4-6 pages)"
+    purpose: "For investor/board presentations on Submersive"
+    required_data:
+      - submersive-business.yaml (Unit economics, CAC, break-even, presale revenue)
+      - submersive-timeline.yaml (Critical dates, soft launch, grand opening)
+      - submersive-team.yaml (Key stakeholders, advisors)
+      - submersive-strategy.yaml (Brand positioning, competitive angle)
+    sections:
+      - "Business model and unit economics"
+      - "Go-to-market timeline"
+      - "Presale strategy and revenue targets"
+      - "Team and advisors"
+      - "Success metrics"
+    refresh_trigger: "Quarterly or after investor call"
+
+  brand_playbook:
+    format: "Markdown doc (8-12 pages)"
+    purpose: "Content strategy and messaging guide for Submersive social/email teams"
+    required_data:
+      - submersive-strategy.yaml (Brand positioning, content pillars, Meow Wolf positioning)
+      - submersive-timeline.yaml (GTM phases for content calendar alignment)
+      - submersive-team.yaml (Key voices, founders)
+    sections:
+      - "Brand voice and tone"
+      - "Content pillars by phase"
+      - "Social media calendar and themes"
+      - "Email sequence templates"
+      - "Messaging for each phase (BUILD, SEED, SELL, OPEN, AMPLIFY)"
+      - "Key statistics and callouts"
+    refresh_trigger: "After brand discovery update or positioning pivot"
+
+  capacity_and_resource_plan:
+    format: "Markdown + table (5-8 pages)"
+    purpose: "Amuse internal — what's needed when for the engagement"
+    required_data:
+      - submersive-timeline.yaml (Phase windows, duration)
+      - submersive-strategy.yaml (Five Ingredients, who leads each)
+      - submersive-tech-stack.yaml (Implementation timeline, effort estimates)
+    sections:
+      - "Phase breakdown with Amuse effort per ingredient"
+      - "Jee's capacity (storytelling, growth, innovation, community)"
+      - "Kam's capacity (tech setup, analytics, platform)"
+      - "External dependencies (design, PR, legal)"
+      - "Buffer and contingencies"
+    refresh_trigger: "Before each phase starts"
+
+data_refresh_schedule:
+  trigger_events:
+    - "Scoping/decision call (update timeline, business, strategy)"
+    - "Tier/pricing change (update business)"
+    - "Team change or advisor addition (update team)"
+    - "Tech stack change (update tech-stack)"
+    - "Phase completion (update timeline status)"
+
+  responsible_party: "Kam (data updates after calls/milestones)"
+  review_cadence: "Weekly during SELL phase; bi-weekly during BUILD/SEED"
+
+# GENERATION RULES (for future automation)
+#
+# Data Sources: Each YAML file is the canonical source for its domain. All outputs pull from these files.
+#
+# Naming Convention:
+#   - YAML files: submersive-<domain>.yaml
+#   - Outputs: submersive-<output-type>-<date>.pdf or .md
+#   - Versions: Track by date in filename, not by v1/v2 suffixes
+#
+# Output Refreshes:
+#   Before creating any output:
+#   1. Check if corresponding YAML files have been updated since last output
+#   2. If yes, regenerate output from fresh data
+#   3. If no, reuse existing output with date stamp
+#
+# Future Automation:
+#   Consider building a script that:
+#   - Reads all YAML files
+#   - Generates outputs based on metadata mapping
+#   - Validates that all required data is present
+#   - Tags outputs with generation date and source YAML versions
