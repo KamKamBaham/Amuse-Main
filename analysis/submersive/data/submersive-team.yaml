@@ -1,0 +1,94 @@
+project: Submersive
+
+amuse_team:
+  team:
+    - name: "Jee Jung"
+      title: "Co-founder"
+      email: "jee@amuse.us"
+      phone: "514-348-6799"
+      roles:
+        - "Strategy lead"
+        - "Content + brand voice"
+        - "Community design"
+        - "Influencer strategy"
+      leads_ingredients:
+        - "Chief Storyteller"
+        - "Growth Driver"
+        - "Innovation Catalyst"
+        - "Customer Champion"
+
+    - name: "Kam Kafi"
+      title: "Co-founder"
+      email: "k@amuse.us"
+      aliases: ["Cam"]
+      roles:
+        - "Tech stack architect"
+        - "Analytics + data infrastructure"
+        - "Platform setup"
+        - "Future wearables integration"
+      leads_ingredients:
+        - "Capability Builder"
+
+submersive_core_team:
+  - name: "Corvas Brinkerhoff"
+    title: "Founder / CEO"
+    email: "corvas@submersive.com"
+    background: "Meow Wolf co-founder, CTO, SVP Experience Design"
+    decisions_owned:
+      - "Membership tiers + pricing"
+      - "Meow Wolf positioning strategy"
+      - "Brand positioning direction"
+
+  - name: "Chris Mora"
+    title: "COO"
+    email: "chris@submersive.com"
+    phone: "650-740-4121"
+    primary_contact: true
+    decisions_owned:
+      - "Engagement structure confirmation"
+      - "Timeline lock"
+      - "Visual brand system access"
+
+submersive_extended_team:
+  advisors:
+    - name: "Didi"
+      role: "Former Meow Wolf CMO, PR Strategy Advisor"
+      capacity: "1-3 hrs/month"
+
+    - name: "Chester Chipperfield"
+      role: "Marketing / Brand / Community Advisor"
+
+  specialists:
+    - name: "Eoghan"
+      role: "Designer"
+
+    - name: "Nikolai"
+      role: "Designer"
+
+    - name: "Jordan Frank"
+      role: "Marketing resource"
+
+    - name: "Becca James"
+      role: "Strategy / Advisor"
+
+  external_partners:
+    - name: "Julie"
+      organization: "Cooks Group"
+      role: "PR execution"
+
+    - name: "Jen"
+      role: "PR execution"
+
+    - name: "Ryan"
+      organization: "Darwin"
+      role: "Legal"
+
+    - name: "Fever"
+      role: "Marketing partner (general admissions)"
+      scope: "General admissions only — NOT founding members"
+      fee_structure: "Baked into deal structure"
+
+key_connection:
+  name: "Yolaine Yim"
+  email: "yolaine.yim@gmail.com"
+  role: "Intro connection (Jee ↔ Chris)"

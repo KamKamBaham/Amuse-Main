@@ -1,0 +1,74 @@
+project: Submersive
+location: "901 Barton Springs, Austin TX"
+location_size: "25K sq ft total (14K POC + 15K expansion)"
+opening_soft: "March 2027"
+opening_grand: "May 2027"
+
+gmt_spine:
+  description: "All five phases compressed into Spring 2026 (March–May). Hard deadline."
+  phases:
+    - id: build
+      name: BUILD
+      window: "Early March 2026"
+      duration_weeks: "1-2"
+      focus: "Foundation, brand system, infrastructure"
+      activities:
+        - "Brand system finalization"
+        - "Tech stack setup and documentation"
+        - "Membership tier confirmation"
+      outputs:
+        - "Brand guidelines finalized"
+        - "Tech stack documented and ready"
+        - "Membership tiers locked"
+      key_decision: "Membership tiers + pricing confirmed by March 7"
+
+    - id: seed
+      name: SEED
+      window: "Mid-March 2026"
+      duration_weeks: "1"
+      focus: "Desire, scarcity, insider access"
+      activities:
+        - "Waitlist launch"
+        - "Physical artifact reveals"
+        - "Influencer outreach (Austin-based)"
+        - "SXSW micro-activations"
+      outputs:
+        - "Waitlist live and seeding"
+        - "Physical artifacts produced"
+
+    - id: sell
+      name: SELL
+      window: "Late March → April 2026"
+      duration_weeks: "4"
+      focus: "Founding membership presale push"
+      activities:
+        - "Presale campaign launch"
+        - "Email automation sequences"
+        - "Conversion optimization"
+        - "Social proof collection"
+      conversion_target: "600 founding positions (500 FM + 100 FC)"
+
+    - id: open
+      name: OPEN
+      window: "Early May 2026"
+      duration_weeks: "1-2"
+      focus: "Sold out before doors open"
+      activities:
+        - "Soft launch event"
+        - "Founding member access begins"
+
+    - id: amplify
+      name: AMPLIFY
+      window: "May onwards"
+      focus: "Post-launch flywheel"
+      activities:
+        - "Growth acceleration"
+        - "Retention optimization"
+
+critical_dates:
+  scoping_call: "2026-03-05 to 2026-03-06"
+  tech_sprint_start: "2026-03-09"
+  tech_stack_live: "2026-03-23"
+  waitlist_launch: "2026-03-30"
+  presale_launch: "Mid-April 2026 (exact date TBD)"
+  construction_ready: "2026-07-01"

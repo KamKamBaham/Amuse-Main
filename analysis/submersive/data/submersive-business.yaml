@@ -1,0 +1,71 @@
+project: Submersive
+
+founding_membership:
+  description: "Two-tier presale structure pre-opening"
+  tier_1:
+    name: "Founding Member"
+    quantity: 500
+    pricing:
+      annual: 399
+      two_year: 699
+    benefits:
+      - "Priority booking (48hr advance)"
+      - "10% discount on all admissions"
+      - "Soft launch invitation"
+      - "Thermal vessel artifact (numbered)"
+    revenue:
+      annual_only: 199500
+      mixed_estimate: 250000
+
+  tier_2:
+    name: "Founding Circle"
+    quantity: 100
+    nomination_only: true
+    pricing:
+      annual: 1499
+      lifetime: 3500
+    benefits:
+      - "Reserved slot (guaranteed access)"
+      - "15% discount + F&B at cost"
+      - "12-visit quarterly punch pass"
+      - "1 private event per year"
+      - "Name recognition (in space)"
+    revenue:
+      annual_only: 149900
+      lifetime_mixed: 200000
+
+  presale_potential:
+    conservative: 349400
+    upside: 449400
+
+unit_economics:
+  general_admission:
+    avg_ticket_price: 88
+  annual_membership:
+    price_range: "149-299"
+
+  break_even:
+    capacity_pct: 11
+    annual_guests: 27000
+    annual_revenue: 3900000
+
+  conservative_case:
+    capacity_pct: 45
+    annual_guests: 112000
+    annual_revenue: 13700000
+    ebitda_margin_pct: 56
+
+  marketing_budget:
+    annual: 550000
+    pct_of_revenue: 5
+    cac_target: 11
+
+  project_cost:
+    total: 24200000
+    currently_raising: 2500000
+    raise_type: "OpCo Class B"
+
+founding_member_relationship:
+  owned_by: "Submersive (direct)"
+  not_through: "Fever"
+  reason: "Maintain relationship integrity and data ownership"

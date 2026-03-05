@@ -1,0 +1,165 @@
+project: Submersive
+
+amuse_framework:
+  philosophy: "Purpose × Data × Culture"
+  model: "CMO in a box — custom team, orchestrated workflows, idea to execution"
+  approach: "Converse & Convert — two-way digital conversation (not one-way broadcast)"
+
+five_ingredients:
+  - id: chief_storyteller
+    name: "Chief Storyteller"
+    description: "Architect and steward of the brand. Create authentic content. Invite consumers to participate."
+    satellites: ["Content", "Copy", "Design"]
+    submersive_application:
+      brand_shift: "FROM 'Trippy Spa of the Future' → TO science-based immersive wellness"
+      content_pillars:
+        - "Submersive vision"
+        - "Historical bathing cultures"
+        - "Corvas's journey (Meow Wolf → Submersive)"
+        - "Scientific backing"
+      key_stats:
+        - "67% Alzheimer's risk reduction (sauna)"
+        - "42% all-cause mortality reduction (4-7x/week)"
+        - "300% dopamine boost (cold plunge)"
+      content_formats:
+        - "Social relaunch sequence (3-post week 1)"
+        - "Newsletter voice"
+        - "Landing page copy"
+        - "Founding member communications"
+      consumer_participation: "Founding members as insiders who co-create the story"
+    amuse_leads: ["Jee"]
+    phase_alignment: ["BUILD", "SEED"]
+
+  - id: growth_driver
+    name: "Growth Driver"
+    description: "Lead a plan towards sustainable, profitable growth."
+    satellites: ["ROIs", "CPC/CPA"]
+    submersive_application:
+      presale_revenue_model: "500 FM @ $399/yr + 100 FC @ $1,499/yr = ~$349K pre-opening"
+      gtm_spine_execution: "Build → Seed → Sell → Open → Amplify"
+      membership_conversion_mechanics:
+        - "Waitlist → Founding Member conversion funnel"
+        - "Scarcity mechanics (fixed quantities, nomination-only)"
+        - "Urgency triggers (priority booking, soft launch access)"
+      presale_precedent: "Machina: 304 presale memberships sold by Amuse"
+      target: "600 founding positions for Submersive"
+    amuse_leads: ["Jee"]
+    phase_alignment: ["SELL"]
+
+  - id: innovation_catalyst
+    name: "Innovation Catalyst"
+    description: "Breakthrough customer offerings through new platforms, alternative media, cultural collabs."
+    satellites: ["Cultural Awareness", "Agency Collabs", "Influencer Program", "Research Audits"]
+    submersive_application:
+      physical_artifacts:
+        - "Thermal vessel (numbered)"
+        - "Manifesto card"
+        - "QR-coded collateral"
+        - "Purpose: scarcity, belonging, word-of-mouth"
+      activations:
+        - "SXSW micro-activations"
+        - "Austin cultural calendar exploitation"
+      influencer_program:
+        - "10-15 Austin-based influencers"
+        - "Focus: wellness, culture, design, hospitality"
+      platform_choice: "Geneva (not Discord, not Facebook Groups) — aligns with premium positioning"
+      experiential_preview: "How to sell a space that doesn't exist yet? Through sensory storytelling."
+      agency_coordination:
+        - "Didi (PR strategy)"
+        - "Julie/Jen (Cooks Group PR execution)"
+        - "Chester (brand advisory)"
+        - "Fever (general admissions only)"
+    amuse_leads: ["Jee"]
+    phase_alignment: ["SEED", "SELL"]
+
+  - id: capability_builder
+    name: "Capability Builder"
+    description: "Align the business around the customer through data and analytics."
+    satellites: ["Data Analytics", "Ads/Continuous Optimization"]
+    submersive_application:
+      full_tech_stack:
+        waitlist: ["Beehiiv", "Webflow"]
+        crm: "Klaviyo"
+        payment: ["Stripe", "Memberful"]
+        admissions: "Tock"
+        community: "Geneva"
+        analytics: ["GA4", "Segment"]
+      data_driven_decisions:
+        - "Waitlist conversion tracking"
+        - "Email automation performance"
+        - "Membership tier fill-rate monitoring"
+        - "Attribution modeling"
+      future_layer_2: "Wearable data integration, biometric personalization"
+    amuse_leads: ["Kam"]
+    phase_alignment: ["BUILD (sprint)", "All phases (optimization)"]
+
+  - id: customer_champion
+    name: "Customer Champion"
+    description: "Deliver value to the customer through community and relationship-building."
+    satellites: ["Social Media", "Community Building"]
+    submersive_application:
+      social_media_relaunch:
+        instagram: "Reset from dormant/scattered to intentional, phase-aligned"
+        content_calendar:
+          build: "Founder-led content, behind-the-scenes, thought leadership"
+          seed: "Invitation-only signals, artifact reveals, cultural moments"
+          sell: "Conversion-oriented, testimonial, social proof"
+      community_architecture:
+        - "Geneva platform for Founding Circle (nomination-based, intimate)"
+        - "Broader founding member community space"
+        - "Waitlist nurture sequence (welcome → education → anticipation → conversion)"
+      founding_member_experience:
+        - "Welcome email sequence (onboarding)"
+        - "Founding Circle invitation (personal, nomination-only)"
+        - "Ongoing communications (construction updates, insider access)"
+      relationship_ownership: "Critical — owned directly by Submersive, NOT through Fever"
+    amuse_leads: ["Jee", "Kam"]
+    phase_alignment: ["All phases"]
+
+ingredient_weighting_by_phase:
+  - phase: "BUILD (now → Spring 2026)"
+    primary: ["Chief Storyteller", "Customer Champion"]
+    secondary: ["Capability Builder"]
+
+  - phase: "SEED (Spring → Summer 2026)"
+    primary: ["Innovation Catalyst", "Chief Storyteller"]
+    secondary: ["Customer Champion"]
+
+  - phase: "SELL (Summer 2026 → Early 2027)"
+    primary: ["Growth Driver", "Customer Champion"]
+    secondary: ["Capability Builder"]
+
+  - phase: "OPEN (March–May 2027)"
+    primary: ["Customer Champion", "Innovation Catalyst"]
+    secondary: ["Chief Storyteller"]
+
+  - phase: "AMPLIFY (post-launch)"
+    primary: ["Growth Driver", "Capability Builder"]
+    secondary: ["All"]
+
+brand_positioning:
+  current_perception: "Trippy Spa of the Future"
+  perception_issue: "Psychedelic associations, pigeonholing risk"
+
+  target_positioning: "Science-based, historically-rooted immersive wellness"
+  anchor: "Neuroaesthetics + Corvas's bathing culture research"
+
+  messaging_pillars:
+    - "Submersive vision and mission"
+    - "Historical context (bathing cultures across time)"
+    - "Scientific validation"
+    - "Corvas's journey (Meow Wolf → Submersive)"
+
+  meow_wolf_positioning_options:
+    - label: "Foregrounded"
+      approach: "Corvas Brinkerhoff, Meow Wolf co-founder — primary credibility signal in SEED"
+      audience: "Experience Junkies, press"
+
+    - label: "Backgrounded"
+      approach: "'If you know, you know' — let people discover the connection"
+      purpose: "Preserves mystique"
+
+    - label: "Phased (RECOMMENDED)"
+      approach: "Background during BUILD, foreground during SELL"
+      rationale: "Maximizes conversion when it matters most"
+      owner_decision: "Corvas"

@@ -1,0 +1,120 @@
+project: Submersive
+
+tech_stack:
+  overview: "Integrated stack for presale, membership, community, and analytics"
+
+  layer_1_waitlist:
+    description: "Capture initial demand signal"
+    tools:
+      - name: "Beehiiv"
+        purpose: "Newsletter platform"
+        integration: "Embedded landing page signup"
+
+      - name: "Webflow"
+        purpose: "Landing page + CMS"
+        integration: "Primary presale landing experience"
+
+  layer_2_crm:
+    description: "Segment, nurture, and convert"
+    tools:
+      - name: "Klaviyo"
+        purpose: "CRM + email automation"
+        capabilities:
+          - "Segmentation by tier interest"
+          - "Behavioral email flows"
+          - "Abandon cart recovery (payment failures)"
+          - "Post-purchase nurture sequences"
+        integration: "Central hub receiving data from all sources"
+
+  layer_3_payment:
+    description: "Accept founding membership purchases"
+    tools:
+      - name: "Stripe"
+        purpose: "Payment processor"
+
+      - name: "Memberful"
+        purpose: "Membership management + recurring billing"
+        note: "For founding member presale ONLY — not through Fever"
+
+  layer_4_admissions:
+    description: "Pre-opening ticketing (after founding presale)"
+    tools:
+      - name: "Tock"
+        purpose: "Reservation + admissions ticketing"
+        timeline: "Post-founding presale, pre-opening"
+
+  layer_5_community:
+    description: "Post-purchase engagement and relationship building"
+    tools:
+      - name: "Geneva"
+        purpose: "Private community platform"
+        audience: "Founding Circle (intimate, nomination-based)"
+        not: ["Discord", "Facebook Groups"]
+        reason: "Premium positioning alignment"
+
+  layer_6_analytics:
+    description: "Measure, optimize, and report"
+    tools:
+      - name: "GA4"
+        purpose: "Web analytics (landing page, conversion)"
+
+      - name: "Segment"
+        purpose: "Unified data collection and routing"
+        integration: "Sends events to GA4, Klaviyo, and other tools"
+
+  layer_2_plus_future:
+    description: "Wearable and biometric integration (post-launch)"
+    status: "Roadmap"
+    owner: "Kam Kafi"
+    purpose: "Adaptive environments, personalized experiences"
+
+data_flows:
+  landing_page_to_crm:
+    - "Webflow → Beehiiv signup"
+    - "Beehiiv → Klaviyo contact import"
+    - "Klaviyo segments by source"
+
+  presale_conversion:
+    - "Landing page → Memberful payment form"
+    - "Stripe processes payment"
+    - "Memberful creates membership record"
+    - "Memberful → Klaviyo API (tag as paying customer)"
+    - "Klaviyo triggers welcome sequence"
+    - "Segment tracks conversion event"
+    - "GA4 records goal completion"
+
+  ongoing_engagement:
+    - "Klaviyo sends behavioral emails"
+    - "Founding Circle members access Geneva"
+    - "Geneva activity tracked (feeds community analytics)"
+    - "All events flow through Segment → GA4"
+
+implementation_timeline:
+  phase: "BUILD (March 9–23, 2026)"
+  sprint_duration: "2 weeks"
+  owner: "Kam Kafi"
+  blocker: "Membership tiers + pricing confirmed by March 7"
+
+  setup_sequence:
+    - "Day 1-2: Webflow LP template + forms"
+    - "Day 2-3: Stripe + Memberful integration"
+    - "Day 3-4: Klaviyo CRM setup and email templates"
+    - "Day 4: GA4 + Segment initialization"
+    - "Day 5: Geneva community setup (Founding Circle)"
+    - "Day 6-7: Testing and integration verification"
+    - "Day 8: Staging environment QA"
+    - "Day 9: Production deployment"
+
+monitoring:
+  metrics:
+    - "Landing page traffic (GA4)"
+    - "Email open rate + click-through rate (Klaviyo)"
+    - "Waitlist conversion rate"
+    - "Founding Member fill rate (real-time counter)"
+    - "Founding Circle nominations (manual tracking)"
+    - "Payment processing success rate (Stripe)"
+    - "Community engagement (Geneva)"
+
+  cadence: "Daily during SELL phase"
+  owner: "Kam Kafi"
+  reporting_to: "Chris + Corvas"
