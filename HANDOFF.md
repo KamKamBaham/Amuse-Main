@@ -1,8 +1,8 @@
 # Submersive × Amuse — Project Handoff
 **Prepared for:** COO, Amuse Marketing (canyou@amuse.us)
 **Prepared by:** Kam Kafi (k@amuse.us) · Jee Jung (jee@amuse.us)
-**Date:** March 5, 2026
-**Status:** Active client engagement — decision week underway
+**Date:** March 10, 2026
+**Status:** Active client engagement — ROM supplement week (numbers due to Chris by EOW March 14)
 
 ---
 
@@ -31,9 +31,9 @@ Everything else (YAML data files, analysis documents, deliverables) is reference
 
 Submersive is a novel category — part thermal bathhouse, part immersive art experience, part neuroaesthetic wellness destination. The founder is Corvas Brinkerhoff, who co-founded Meow Wolf. The COO is Chris Mora. The venue is a 25,000 sq ft buildout in Austin; soft open is March 2027.
 
-Amuse delivered our proposal on March 4 (see `deliverables/Amuse_x_Submersive_Proposal_v2_2026-03-04.docx`). The engagement structure is Option A (Integrated Launch Partner — monthly retainer through grand opening) or Option B (Sprint fee + retainer). We prefer Option A. The decision-week scoping call is happening March 5–6, and Submersive commits by March 9.
+Amuse delivered our proposal on March 4 (see `deliverables/Amuse_x_Submersive_Proposal_v2_2026-03-04.docx`). **Option A (Integrated Launch Partner) was confirmed March 6** — all six scoping call decisions resolved. What remains is formalizing the actual budget numbers into a ROM supplement for Chris by end of week March 14.
 
-The GTM Spine has five phases: **BUILD → SEED → SELL → OPEN → AMPLIFY**. We are in BUILD right now. The waitlist launches March 30. The founding membership presale launches mid-April. The entire sprint hinges on six decisions from the scoping call — primarily: confirmed engagement structure, confirmed membership tiers + pricing (Corvas), and confirmed presale date.
+The GTM Spine has five phases: **BUILD → SEED → SELL → OPEN → AMPLIFY**. We are in BUILD right now. The waitlist launches March 30. The founding membership presale launches mid-April. The tech sprint is confirmed but paused pending ROM delivery — once Chris has numbers and signs off, Kam resumes full build.
 
 ---
 
@@ -79,18 +79,27 @@ The GTM Spine has five phases: **BUILD → SEED → SELL → OPEN → AMPLIFY**.
 
 ---
 
-## What's Blocked Right Now
+## What's Resolved (Scoping Call March 5–6)
 
-Everything downstream of the scoping call is paused pending six open decisions:
+All six original open decisions from the scoping call are resolved:
 
-1. **Engagement structure** — Option A or B (Chris + Corvas, end of call)
-2. **Membership tiers + pricing confirmed** — (Corvas, 48 hrs post-call = March 7)
-3. **Visual brand system access** — or "build as we go" green light (Chris, end of call)
-4. **Meow Wolf positioning** — foreground / background / phased (Corvas, end of call)
-5. **March 30 waitlist date** — hard confirmed (Chris, end of call)
-6. **Presale date** — mid-April hard or June contingent (Chris + Corvas, 48 hrs)
+1. ✅ **Engagement structure** — Option A confirmed
+2. ✅ **Membership tiers + pricing** — Founding Member: 500 × $399/yr; Founding Circle: 100 × $1,499/yr (confirmed by Corvas)
+3. ✅ **Visual brand system access** — resolved
+4. ✅ **Meow Wolf positioning** — resolved
+5. ✅ **March 30 waitlist date** — confirmed
+6. ✅ **Presale date** — mid-April confirmed
 
-If membership tiers + pricing are not confirmed by March 7, Cam's tech sprint is compressed. That's the single most time-sensitive dependency.
+## What's Open Right Now
+
+Four variables need Chris's answers before the ROM is final:
+
+1. **Tech in-house post-BUILD?** — Does Submersive intend to bring any tech stack ops in-house after the BUILD sprint?
+2. **Content volume in SELL?** — Rough target for frequency and channel mix during SELL phase
+3. **Ad spend budget?** — Monthly paid media budget range (affects ad management fee line)
+4. **Budget ceiling?** — Is there a hard cap we should design around?
+
+The tech sprint (Webflow/Klaviyo/Stripe build) is confirmed in principle but paused pending ROM delivery and Chris sign-off on numbers.
 
 ---
 
@@ -101,9 +110,21 @@ If membership tiers + pricing are not confirmed by March 7, Cam's tech sprint is
 ├── CLAUDE.md                          ← Memory index (people, terms, projects)
 ├── TASKS.md                           ← Active / backlog / completed tasks
 ├── HANDOFF.md                         ← This file
+├── DECISIONS.md                       ← Decision log (newest first)
 ├── deliverables/
 │   ├── Amuse_x_Submersive_Proposal_v2_2026-03-04.docx   ← Delivered proposal
-│   └── status-report-2026-03-05.md   ← Week of March 1–5 internal status
+│   ├── status-report-2026-03-05.md    ← Week of March 1–5 internal status
+│   ├── chris-reply-draft-2026-03-10.md ← Draft reply to Chris (AI + ROM)
+│   ├── submersive-budget-2026-03-10.html ← Budget supplement (rates, options, breakdowns)
+│   ├── submersive-supplement-2026-03-10.html ← Combined budget + AI supplement
+│   ├── submersive-ai-2026-03-10.html  ← AI resourcing model
+│   ├── ai-touchpoints-submersive-2026-03-10.pdf ← AI touchpoints one-pager
+│   └── budget-planning-2026-03-10.jsx ← Interactive budget calculator (React)
+├── Clients/Submersive/
+│   ├── 01-proposals/                  ← Proposals + supplements
+│   ├── 02-budget-planning/            ← Budget tools + ROM docs
+│   ├── 03-reply-drafts/              ← Client correspondence
+│   └── Lets Amuse_Submersive.pdf     ← Original deck
 ├── analysis/submersive/
 │   ├── DATA_ARCHITECTURE.md           ← How the info system works (read this)
 │   ├── brand-discovery-report-2026-03-04.md
@@ -131,14 +152,15 @@ See `analysis/submersive/DATA_ARCHITECTURE.md` for the full maintenance workflow
 
 ---
 
-## Immediate Next Actions (By March 9)
+## Immediate Next Actions (By March 14)
 
-- [ ] Read the four orientation files above
-- [ ] Review the proposal (deliverables folder)
-- [ ] Confirm scoping call outcomes once Kam/Jee debrief (watch TASKS.md for updates)
-- [ ] Understand tech sprint scope (capacity-plan-2026-03-04.md, Week 2–3 detail)
+- [ ] Finalize ROM supplement — plug confirmed rates into budget tool, produce sendable numbers for Option A + Option B reference
+- [ ] Get Chris's answers on 4 open variables (tech in-house? content volume? ad spend? budget ceiling?)
+- [ ] Draft AI one-pager: near-term automation touchpoints across SEED + SELL phases
+- [ ] Send finalized package to Chris: ROM numbers + AI one-pager + call scheduling ask
+- [ ] Schedule call with Chris + Corvas to walk through ROM before final sign-off
 
 ---
 
 *Questions? → Kam at k@amuse.us or Jee at jee@amuse.us*
-*Last updated: March 5, 2026*
+*Last updated: March 10, 2026*
