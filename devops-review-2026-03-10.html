@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amuse Workspace — DevOps Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2129;--bg4:#21262d;
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
+  --green:#3fb950;--green-bg:rgba(63,185,80,.12);
+  --yellow:#d29922;--yellow-bg:rgba(210,153,34,.12);
+  --red:#f85149;--red-bg:rgba(248,81,73,.12);
+  --blue:#58a6ff;--blue-bg:rgba(88,166,255,.12);
+  --purple:#bc8cff;--purple-bg:rgba(188,140,255,.12);
+  --orange:#d18616;--orange-bg:rgba(209,134,22,.12);
+  --border:#30363d;--border2:#21262d;
+  --radius:8px;--radius-lg:12px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
+code,pre,.mono{font-family:'JetBrains Mono',monospace}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.container{max-width:1400px;margin:0 auto;padding:24px}
+.header{padding:32px 0 24px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.header h1{font-size:28px;font-weight:700;margin-bottom:4px}
+.header .subtitle{color:var(--text2);font-size:14px}
+.header .meta{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-blue{background:var(--blue-bg);color:var(--blue)}
+.badge-purple{background:var(--purple-bg);color:var(--purple)}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto}
+.tab{padding:10px 20px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;user-select:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--orange)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* Cards */
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;position:relative;overflow:hidden}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:600}
+.card-value{font-size:32px;font-weight:700;margin-bottom:4px}
+.card-label{font-size:12px;color:var(--text2)}
+
+/* Status indicator */
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--green)}
+.dot-yellow{background:var(--yellow)}
+.dot-red{background:var(--red)}
+.dot-blue{background:var(--blue)}
+.dot-pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Tables */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:10px 12px;border-bottom:1px solid var(--border2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* Architecture diagram */
+.arch{position:relative}
+.arch-layer{border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;position:relative}
+.arch-layer-label{position:absolute;top:-10px;left:16px;background:var(--bg);padding:0 8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text2)}
+.arch-nodes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.arch-node{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:12px;display:flex;align-items:center;gap:8px;transition:border-color .15s}
+.arch-node:hover{border-color:var(--blue)}
+.arch-node .icon{font-size:16px;flex-shrink:0}
+.arch-node .label{font-weight:500}
+.arch-node .sub{color:var(--text2);font-size:11px}
+
+/* Flow */
+.flow-arrow{text-align:center;padding:4px 0;color:var(--text3);font-size:18px}
+
+/* Issues */
+.issue{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border2)}
+.issue:last-child{border-bottom:none}
+.issue-severity{flex-shrink:0;width:8px;height:8px;border-radius:50%;margin-top:6px}
+.issue-title{font-size:13px;font-weight:500;margin-bottom:2px}
+.issue-desc{font-size:12px;color:var(--text2);line-height:1.4}
+.issue-meta{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* Scorecard */
+.score-ring{width:120px;height:120px;position:relative;margin:0 auto 12px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .value{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:700}
+.score-ring .label{position:absolute;top:50%;left:50%;transform:translate(-50%,50%);font-size:11px;color:var(--text2)}
+
+/* Sections */
+.section{margin-bottom:32px}
+.section-title{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.section-title .count{background:var(--bg4);color:var(--text2);font-size:12px;padding:2px 8px;border-radius:10px}
+
+/* Connection lines (SVG overlay) */
+.connections-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* Tooltip */
+.tip{position:relative;cursor:help;border-bottom:1px dotted var(--text3)}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--bg4);color:var(--text);padding:6px 10px;border-radius:6px;font-size:11px;white-space:nowrap;z-index:10;border:1px solid var(--border)}
+
+/* Responsive */
+@media(max-width:768px){
+  .container{padding:16px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .header h1{font-size:22px}
+  .tabs{gap:0}
+  .tab{padding:8px 14px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>Amuse Workspace DevOps Review</h1>
+  <div class="subtitle">Infrastructure audit &amp; operational health — March 10, 2026</div>
+  <div class="meta">
+    <span class="badge badge-green"><span class="dot dot-green dot-pulse"></span> Memory systems active</span>
+    <span class="badge badge-green"><span class="dot dot-green"></span> 5 hooks firing</span>
+    <span class="badge badge-yellow"><span class="dot dot-yellow"></span> 11 issues found</span>
+    <span class="badge badge-blue"><span class="dot dot-blue"></span> 4 worktrees</span>
+    <span class="badge badge-purple"><span class="dot dot-blue"></span> 3 shared drives</span>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs" role="tablist">
+  <div class="tab active" data-tab="overview" role="tab">Overview</div>
+  <div class="tab" data-tab="architecture" role="tab">Architecture</div>
+  <div class="tab" data-tab="automation" role="tab">Hooks &amp; Skills</div>
+  <div class="tab" data-tab="drive" role="tab">Drive Sync</div>
+  <div class="tab" data-tab="issues" role="tab">Issues <span class="count" style="background:var(--yellow-bg);color:var(--yellow);padding:1px 6px;border-radius:8px;font-size:11px;margin-left:4px">11</span></div>
+  <div class="tab" data-tab="recommendations" role="tab">Recommendations</div>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
+<div class="tab-panel active" id="overview">
+
+<div class="grid grid-4" style="margin-bottom:24px">
+  <div class="card" style="text-align:center">
+    <div class="card-value" style="color:var(--green)">82%</div>
+    <div class="card-label">Overall Health Score</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="card-value">7</div>
+    <div class="card-label">Active Automations</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="card-value">8</div>
+    <div class="card-label">Memory Notes (Amuse)</div>
+  </div>
+  <div class="card" style="text-align:center">
+    <div class="card-value">3</div>
+    <div class="card-label">Tier Architecture</div>
+  </div>
+</div>
+
+<div class="grid grid-3">
+  <!-- Memory Systems -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Memory Systems</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-green dot-pulse"></span> project-memory</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">278 KB &middot; 30 notes</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-green dot-pulse"></span> claude-mem</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">:37777 &middot; 46 obs</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-red"></span> auto-memory</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">not configured</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-red"></span> scheduled tasks</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">none created</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Drives -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Shared Drives</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-green"></span> AGENCY-OPS</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">4 files &middot; clean</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-yellow"></span> Amuse</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">50+ files &middot; dupes</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-blue"></span> ARCHIVE</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">empty &middot; ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Git Status -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Git Repository</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-green"></span> main</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">073a4fe &middot; 8 commits</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-yellow"></span> friendly-black</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">1 ahead &middot; unmerged</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-blue"></span> worktrees</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">4 active</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="status"><span class="dot dot-blue"></span> remotes</span>
+        <span class="mono" style="font-size:11px;color:var(--text2)">origin + backup</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== ARCHITECTURE ==================== -->
+<div class="tab-panel" id="architecture">
+
+<div class="section">
+  <div class="section-title">Three-Tier Operating Model</div>
+  <div class="arch">
+
+    <!-- Tier 1: Google Shared Drives -->
+    <div class="arch-layer" style="border-color:var(--purple)">
+      <span class="arch-layer-label" style="color:var(--purple)">Tier 1 — Google Shared Drives (Source of Truth)</span>
+      <div class="arch-nodes">
+        <div class="arch-node">
+          <span class="icon">&#128193;</span>
+          <div>
+            <div class="label">AGENCY-OPS</div>
+            <div class="sub">CLAUDE.md &middot; agency-memory.md &middot; RUNBOOK.md</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#128188;</span>
+          <div>
+            <div class="label">Amuse (Client)</div>
+            <div class="sub">CLIENT.md &middot; TASKS.md &middot; DECISIONS.md &middot; HANDOFF.md &middot; client-memory.md</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#128451;</span>
+          <div>
+            <div class="label">ARCHIVE</div>
+            <div class="sub">Empty &mdash; awaiting off-boarded work</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">&#8595; mount via Google Drive Desktop &middot; read/write via filesystem &#8595;</div>
+
+    <!-- Tier 2: Local Workspace -->
+    <div class="arch-layer" style="border-color:var(--blue)">
+      <span class="arch-layer-label" style="color:var(--blue)">Tier 2 — Local Workspace (Active Execution)</span>
+      <div class="arch-nodes">
+        <div class="arch-node">
+          <span class="icon">&#128196;</span>
+          <div>
+            <div class="label">CLAUDE.md</div>
+            <div class="sub">People, terms, projects, preferences</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#128202;</span>
+          <div>
+            <div class="label">analysis/submersive/data/</div>
+            <div class="sub">5 YAML data layer files</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#128230;</span>
+          <div>
+            <div class="label">deliverables/</div>
+            <div class="sub">Proposals, decks, reports</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#129504;</span>
+          <div>
+            <div class="label">memory/projects/</div>
+            <div class="sub">Consolidated KB files</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#9881;</span>
+          <div>
+            <div class="label">.claude/</div>
+            <div class="sub">rules &middot; skills &middot; launch.json</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">&#8595; git worktrees for parallel agent work &#8595;</div>
+
+    <!-- Tier 3: Git -->
+    <div class="arch-layer" style="border-color:var(--green)">
+      <span class="arch-layer-label" style="color:var(--green)">Tier 3 — Git / Worktrees (Parallel Execution)</span>
+      <div class="arch-nodes">
+        <div class="arch-node">
+          <span class="icon">&#127795;</span>
+          <div>
+            <div class="label">main</div>
+            <div class="sub">073a4fe &middot; 8 commits</div>
+          </div>
+        </div>
+        <div class="arch-node" style="border-color:var(--yellow)">
+          <span class="icon">&#127795;</span>
+          <div>
+            <div class="label">friendly-black</div>
+            <div class="sub" style="color:var(--yellow)">4afaced &middot; 1 ahead (unmerged)</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#127795;</span>
+          <div>
+            <div class="label">ecstatic-burnell</div>
+            <div class="sub">Current session</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#127795;</span>
+          <div>
+            <div class="label">adoring-dijkstra</div>
+            <div class="sub">At main</div>
+          </div>
+        </div>
+        <div class="arch-node">
+          <span class="icon">&#127795;</span>
+          <div>
+            <div class="label">pedantic-chebyshev</div>
+            <div class="sub" style="color:var(--red)">Has stale PAT in settings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cross-cutting systems -->
+<div class="section">
+  <div class="section-title">Cross-Cutting Systems</div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">project-memory (MCP)</span>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td style="color:var(--text2);width:120px">Server</td><td class="mono" style="font-size:12px">~/Claude/services/project-memory/</td></tr>
+          <tr><td style="color:var(--text2)">Database</td><td class="mono" style="font-size:12px">~/.project-memory/memory.db (278 KB)</td></tr>
+          <tr><td style="color:var(--text2)">Search</td><td>FTS5 + cosine-similarity vector (sentence-transformers)</td></tr>
+          <tr><td style="color:var(--text2)">Amuse notes</td><td>8 notes, last updated Mar 9</td></tr>
+          <tr><td style="color:var(--text2)">Available in</td><td>Claude Code, Desktop, Cowork</td></tr>
+          <tr><td style="color:var(--text2)">Encryption</td><td style="color:var(--yellow)">None (unencrypted)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">claude-mem (Plugin)</span>
+        <span class="badge badge-green">Active</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><td style="color:var(--text2);width:120px">Port</td><td class="mono" style="font-size:12px">127.0.0.1:37777</td></tr>
+          <tr><td style="color:var(--text2)">Database</td><td class="mono" style="font-size:12px">~/.claude-mem/claude-mem.db (2.09 MB)</td></tr>
+          <tr><td style="color:var(--text2)">Vector store</td><td>Chroma local mode</td></tr>
+          <tr><td style="color:var(--text2)">Observations</td><td>46 observations &middot; 6 types</td></tr>
+          <tr><td style="color:var(--text2)">Available in</td><td>Claude Code only</td></tr>
+          <tr><td style="color:var(--text2)">Observer model</td><td>claude-sonnet-4-5</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== AUTOMATION ==================== -->
+<div class="tab-panel" id="automation">
+
+<div class="section">
+  <div class="section-title">Hook Pipeline <span class="count">5 hooks</span></div>
+  <p style="color:var(--text2);font-size:13px;margin-bottom:16px">All hooks defined globally in <code>~/.claude/settings.json</code>. No workspace-level hooks.</p>
+
+  <div class="grid grid-2">
+    <!-- UserPromptSubmit -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">UserPromptSubmit</span>
+        <span class="badge badge-green">Every prompt</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div style="font-size:13px;font-weight:500">memory-status.sh</div>
+          <div style="font-size:12px;color:var(--text2)">Checks project-memory DB + claude-mem port 37777. Emits status line into context.</div>
+          <div class="mono" style="font-size:11px;color:var(--text3);margin-top:2px">timeout: 5s &middot; ~/Claude/services/bin/</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:500">context-selector.sh</div>
+          <div style="font-size:12px;color:var(--text2)">Checks if workspace has "Context Selection Rules" in .claude.md. Fires on every prompt regardless of content.</div>
+          <div class="mono" style="font-size:11px;color:var(--text3);margin-top:2px">timeout: 3s &middot; ~/Claude/services/bin/</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PostToolUse -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">PostToolUse</span>
+        <span class="badge badge-blue">Write &amp; Edit</span>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500">privacy-guard.sh</div>
+        <div style="font-size:12px;color:var(--text2)">Checks if workspace has &lt;private&gt; tag rules. Emits reminder after file writes/edits.</div>
+        <div class="mono" style="font-size:11px;color:var(--text3);margin-top:2px">matchers: Write, Edit &middot; timeout: 3s</div>
+      </div>
+    </div>
+
+    <!-- Stop -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Stop</span>
+        <span class="badge badge-purple">Session end</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div style="font-size:13px;font-weight:500">deliverable-tracker.sh</div>
+          <div style="font-size:12px;color:var(--text2)">Scans deliverables/ for files modified in last 4 hours. Prompts to save to project-memory.</div>
+          <div class="mono" style="font-size:11px;color:var(--text3);margin-top:2px">timeout: 5s &middot; ~/Claude/services/bin/</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:500">index-sessions.sh</div>
+          <div style="font-size:12px;color:var(--text2)">Syncs last 3 days of sessions to Obsidian vault. Runs extract-sessions.py + qmd update.</div>
+          <div class="mono" style="font-size:11px;color:var(--text3);margin-top:2px">timeout: 30s &middot; ~/.claude/hooks/</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hook flow -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Hook Flow Diagram</span>
+      </div>
+      <div style="font-size:12px;line-height:2">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge badge-blue" style="min-width:100px;justify-content:center">Prompt</span>
+          <span style="color:var(--text3)">&rarr;</span>
+          <span>memory-status.sh + context-selector.sh</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge badge-green" style="min-width:100px;justify-content:center">Write/Edit</span>
+          <span style="color:var(--text3)">&rarr;</span>
+          <span>privacy-guard.sh</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge badge-purple" style="min-width:100px;justify-content:center">Stop</span>
+          <span style="color:var(--text3)">&rarr;</span>
+          <span>deliverable-tracker.sh + index-sessions.sh</span>
+        </div>
+        <div style="margin-top:12px;padding:10px;background:var(--bg3);border-radius:var(--radius);color:var(--text2)">
+          <strong style="color:var(--yellow)">Gap:</strong> No PreToolUse hooks &middot; No workspace-level hook overrides &middot; No Notification/SessionStart hooks
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Skills Registry <span class="count">8 workflow + 6 agent</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Skill</th><th>Scope</th><th>Trigger</th><th>Status</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/gws-session-start</code></td>
+          <td>Amuse only</td>
+          <td>Session start</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Loads Drive files into session context. Has gws CLI fallback.</td>
+        </tr>
+        <tr>
+          <td><code>/session-end</code></td>
+          <td>Amuse only</td>
+          <td>Session end</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Writes back to Drive + saves handoff to project-memory.</td>
+        </tr>
+        <tr>
+          <td><code>/session-kb</code></td>
+          <td>Global</td>
+          <td>"save to KB"</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Scans session for saveable findings, deduplicates before saving.</td>
+        </tr>
+        <tr>
+          <td><code>/workspace-triage</code></td>
+          <td>Global</td>
+          <td>"triage", "what's the status"</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Produces active/blocked/ready action report.</td>
+        </tr>
+        <tr>
+          <td><code>/data-layer</code></td>
+          <td>Global</td>
+          <td>"create data layer"</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Raw docs to YAML. Used for Submersive data layer.</td>
+        </tr>
+        <tr>
+          <td><code>/deliverable</code></td>
+          <td>Global</td>
+          <td>"generate a deck"</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>YAML data &rarr; formatted output with source lineage.</td>
+        </tr>
+        <tr>
+          <td><code>/gap-analysis</code></td>
+          <td>Global</td>
+          <td>"what's missing"</td>
+          <td><span class="status"><span class="dot dot-green"></span> Active</span></td>
+          <td>Compares deliverable vs data layer coverage.</td>
+        </tr>
+        <tr>
+          <td><code>/platform-sync</code></td>
+          <td>Global</td>
+          <td>"sync from Jira"</td>
+          <td><span class="status"><span class="dot dot-blue"></span> Available</span></td>
+          <td>Read-only platform queries. Not yet used for Amuse.</td>
+        </tr>
+        <tr>
+          <td><code>/platform-mapper</code></td>
+          <td>Global (agent)</td>
+          <td>"map our platforms"</td>
+          <td><span class="status"><span class="dot dot-blue"></span> Available</span></td>
+          <td>Cross-platform discovery. Not yet invoked.</td>
+        </tr>
+        <tr>
+          <td><code>/competitive-intel</code></td>
+          <td>Global (agent)</td>
+          <td>"research [company]"</td>
+          <td><span class="status"><span class="dot dot-blue"></span> Available</span></td>
+          <td>Web research to structured profile.</td>
+        </tr>
+        <tr>
+          <td><code>/ontology-builder</code></td>
+          <td>Global (agent)</td>
+          <td>"build ontology"</td>
+          <td><span class="status"><span class="dot dot-blue"></span> Available</span></td>
+          <td>Entity registry + taxonomy + workflow catalog.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ==================== DRIVE SYNC ==================== -->
+<div class="tab-panel" id="drive">
+
+<div class="section">
+  <div class="section-title">Drive &harr; Local File Sync Status</div>
+  <p style="color:var(--text2);font-size:13px;margin-bottom:16px">Comparing Google Drive (source of truth) with local workspace copies.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>File</th><th>Drive Location</th><th>Local Copy</th><th>Sync</th><th>Issue</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>CLAUDE.md</td>
+          <td>AGENCY-OPS/</td>
+          <td>workspace root</td>
+          <td><span class="status"><span class="dot dot-yellow"></span> Diverged</span></td>
+          <td>Local version is the "hot cache"; Drive version is agency-level operating guide. Different content by design.</td>
+        </tr>
+        <tr>
+          <td>agency-memory.md</td>
+          <td>AGENCY-OPS/</td>
+          <td>documents/Handoff Temp/</td>
+          <td><span class="status"><span class="dot dot-yellow"></span> Stale local</span></td>
+          <td>Local copy dates Mar 8. Drive version updated Mar 9.</td>
+        </tr>
+        <tr>
+          <td>TASKS.md</td>
+          <td>Amuse/ (root)</td>
+          <td>workspace root</td>
+          <td><span class="status"><span class="dot dot-red"></span> Stale local</span></td>
+          <td>Drive version updated Mar 10 (current). Local copy from Mar 5 still shows open scoping call tasks.</td>
+        </tr>
+        <tr>
+          <td>DECISIONS.md</td>
+          <td>Amuse/ (root)</td>
+          <td>not present locally</td>
+          <td><span class="status"><span class="dot dot-yellow"></span> Drive only</span></td>
+          <td>4 logged decisions on Drive. No local file.</td>
+        </tr>
+        <tr>
+          <td>HANDOFF.md</td>
+          <td>Amuse/ (root)</td>
+          <td>workspace root</td>
+          <td><span class="status"><span class="dot dot-red"></span> Stale local</span></td>
+          <td>Drive version updated Mar 10 with Option A confirmed. Local from Mar 5 is pre-decision.</td>
+        </tr>
+        <tr>
+          <td>CLIENT.md</td>
+          <td>Amuse/ (root)</td>
+          <td>documents/Handoff Temp/</td>
+          <td><span class="status"><span class="dot dot-green"></span> OK</span></td>
+          <td>Both current as of Mar 9.</td>
+        </tr>
+        <tr>
+          <td>client-memory.md</td>
+          <td>Amuse/ (root)</td>
+          <td>not present locally</td>
+          <td><span class="status"><span class="dot dot-red"></span> Unpopulated</span></td>
+          <td>Drive version is still a blank template with placeholder text.</td>
+        </tr>
+        <tr>
+          <td>RUNBOOK.md</td>
+          <td>AGENCY-OPS/ + Amuse/</td>
+          <td>workspace root</td>
+          <td><span class="status"><span class="dot dot-green"></span> OK</span></td>
+          <td>All three copies match. Last updated Mar 9.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Drive File Inventory</div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">AGENCY-OPS</span>
+        <span class="badge badge-green">Clean</span>
+      </div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>CLAUDE.md</span><span class="mono" style="color:var(--text2)">4.3 KB</span></div>
+        <div style="display:flex;justify-content:space-between"><span>agency-memory.md</span><span class="mono" style="color:var(--text2)">3.9 KB</span></div>
+        <div style="display:flex;justify-content:space-between"><span>RUNBOOK.md</span><span class="mono" style="color:var(--text2)">4.7 KB</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--yellow)">CLAUDE.md.gdoc (legacy)</span><span class="mono" style="color:var(--text2)">165 B</span></div>
+        <div style="margin-top:8px;color:var(--text3)">5 empty subdirs: archive/, standards/, templates/, training/, workflows/</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Amuse Drive</span>
+        <span class="badge badge-yellow">Needs cleanup</span>
+      </div>
+      <div style="font-size:12px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between"><span>Operational files (6)</span><span class="mono" style="color:var(--text2)">CLIENT, TASKS, DECISIONS, HANDOFF, RUNBOOK, client-memory</span></div>
+        <div style="display:flex;justify-content:space-between"><span>deliverables/</span><span class="mono" style="color:var(--text2)">11 files</span></div>
+        <div style="display:flex;justify-content:space-between"><span>analysis/submersive/</span><span class="mono" style="color:var(--text2)">16 items (incl 5 YAML)</span></div>
+        <div style="display:flex;justify-content:space-between"><span>memory/</span><span class="mono" style="color:var(--text2)">5 people + 2 project + 1 glossary + 1 company</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Clients/Submersive/</span><span class="mono" style="color:var(--text2)">4 subdirs, 11 files</span></div>
+        <div style="margin-top:8px;padding:8px;background:var(--red-bg);border-radius:6px">
+          <strong style="color:var(--red)">Issues:</strong> 3+ duplicate file sets across root/deliverables/Clients. 0-byte PDF in proposals. Temp test file at root. Stale amuse/ subfolder. 10+ empty legacy folders.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== ISSUES ==================== -->
+<div class="tab-panel" id="issues">
+
+<div class="section">
+  <div class="section-title">Issues Found <span class="count">11</span></div>
+
+  <div style="display:flex;flex-direction:column;gap:0">
+    <!-- Critical -->
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--red)"></div>
+      <div>
+        <div class="issue-title">client-memory.md is an unpopulated template</div>
+        <div class="issue-desc">The canonical client memory file on the Amuse drive still contains placeholder text ([Date], [Name], [Role]). Real context lives scattered across memory/projects/submersive.md, session summaries, and project-memory notes. The /session-end skill tries to update this file but there's nothing to build on.</div>
+        <div class="issue-meta">Severity: Critical &middot; Location: Amuse Drive root &middot; Fix: Populate from submersive.md KB</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--red)"></div>
+      <div>
+        <div class="issue-title">Local TASKS.md and HANDOFF.md are 5 days stale</div>
+        <div class="issue-desc">Local workspace copies reflect March 5 state. Drive versions were updated March 10 with confirmed decisions (Option A, ROM supplement, budget tools). The /gws-session-start skill reads from Drive, so sessions get current data, but local git-tracked files create confusion.</div>
+        <div class="issue-meta">Severity: Critical &middot; Location: workspace root &middot; Fix: Pull from Drive or remove local copies</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--red)"></div>
+      <div>
+        <div class="issue-title">GitHub PAT exposed in worktree settings</div>
+        <div class="issue-desc">pedantic-chebyshev worktree's settings.local.json contains a hardcoded github_pat_11B6TXSPA... in a git remote set-url command. Even though local-only, this is a credential hygiene issue.</div>
+        <div class="issue-meta">Severity: Critical &middot; Location: .claude/worktrees/pedantic-chebyshev/ &middot; Fix: Rotate token, clean settings</div>
+      </div>
+    </div>
+
+    <!-- High -->
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--yellow)"></div>
+      <div>
+        <div class="issue-title">Duplicate files across 3+ locations on Amuse Drive</div>
+        <div class="issue-desc">Budget JSX/HTML files appear at Drive root, deliverables/, Clients/Submersive/02-budget-planning/, and analysis/submersive/. Creates version confusion — unclear which is authoritative.</div>
+        <div class="issue-meta">Severity: High &middot; Location: Amuse Drive &middot; Fix: Consolidate to deliverables/ and Clients/Submersive/</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--yellow)"></div>
+      <div>
+        <div class="issue-title">friendly-black worktree has unmerged commit</div>
+        <div class="issue-desc">Commit 4afaced ("docs: add CLAUDE.md with worktree information architecture guide") is 1 ahead of main. Contains useful worktree-level CLAUDE.md that other worktrees lack.</div>
+        <div class="issue-meta">Severity: High &middot; Location: .claude/worktrees/friendly-black/ &middot; Fix: Merge to main or cherry-pick</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--yellow)"></div>
+      <div>
+        <div class="issue-title">0-byte PDF in Clients/Submersive/01-proposals/</div>
+        <div class="issue-desc">Lets Amuse_Submersive.pdf is 0 bytes (failed copy). Real PDF (7.2 MB) exists at deliverables/.</div>
+        <div class="issue-meta">Severity: High &middot; Location: Amuse Drive &middot; Fix: Re-copy from deliverables/ or delete broken file</div>
+      </div>
+    </div>
+
+    <!-- Medium -->
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--blue)"></div>
+      <div>
+        <div class="issue-title">settings.local.json bloat across worktrees</div>
+        <div class="issue-desc">Accumulated exact-command permissions from past sessions (specific git commit messages, hardcoded file paths). Never cleaned up. Creates noise without security value.</div>
+        <div class="issue-meta">Severity: Medium &middot; Location: All .claude/settings.local.json files &middot; Fix: Consolidate to wildcard patterns</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--blue)"></div>
+      <div>
+        <div class="issue-title">context-selector.sh fires on every prompt but can't read prompt text</div>
+        <div class="issue-desc">The hook checks for "Context Selection Rules" in .claude.md but can't actually parse the user prompt to determine relevance. It always fires, adding noise to every interaction.</div>
+        <div class="issue-meta">Severity: Medium &middot; Location: ~/Claude/services/bin/ &middot; Fix: Remove or gate on workspace detection only</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--blue)"></div>
+      <div>
+        <div class="issue-title">Legacy CLAUDE.md.gdoc on AGENCY-OPS</div>
+        <div class="issue-desc">Google Doc version has broken markdown formatting. Plain-text CLAUDE.md is the working version. Legacy file creates confusion for anyone browsing the Drive.</div>
+        <div class="issue-meta">Severity: Medium &middot; Location: AGENCY-OPS Drive &middot; Fix: Archive or delete the .gdoc</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--blue)"></div>
+      <div>
+        <div class="issue-title">submersive-update-2026-03-10.md flagged for merge</div>
+        <div class="issue-desc">File header says "Supplements the main submersive.md memory file. Merge on next edit." Content appears already merged into main KB. Safe to archive.</div>
+        <div class="issue-meta">Severity: Low &middot; Location: Amuse Drive memory/projects/ &middot; Fix: Verify and delete</div>
+      </div>
+    </div>
+
+    <div class="issue">
+      <div class="issue-severity" style="background:var(--blue)"></div>
+      <div>
+        <div class="issue-title">test_write_check.txt at Amuse Drive root</div>
+        <div class="issue-desc">5-byte leftover from a write test. Clutters Drive root.</div>
+        <div class="issue-meta">Severity: Low &middot; Location: Amuse Drive root &middot; Fix: Delete</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== RECOMMENDATIONS ==================== -->
+<div class="tab-panel" id="recommendations">
+
+<div class="section">
+  <div class="section-title">Priority Actions</div>
+
+  <div class="grid grid-2">
+    <div class="card" style="border-left:3px solid var(--red)">
+      <div class="card-header">
+        <span class="card-title">P0: Populate client-memory.md</span>
+        <span class="badge badge-red">Critical</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Synthesize content from <code>memory/projects/submersive.md</code>, session summaries, and project-memory notes into the Drive-hosted client-memory.md. This is the canonical persistent memory file that every session reads via /gws-session-start. Without it, each session starts with incomplete context.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--red)">
+      <div class="card-header">
+        <span class="card-title">P0: Sync local files from Drive</span>
+        <span class="badge badge-red">Critical</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Pull current versions of TASKS.md, HANDOFF.md, DECISIONS.md from Amuse Drive to local workspace. Or: stop tracking these in git and rely entirely on Drive reads via /gws-session-start. Choose one source-of-truth pattern and enforce it.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--red)">
+      <div class="card-header">
+        <span class="card-title">P0: Rotate PAT, clean settings</span>
+        <span class="badge badge-red">Security</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Rotate the GitHub PAT exposed in pedantic-chebyshev settings. Then clean all settings.local.json files to remove exact-command permissions, replacing with wildcard patterns where safe.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--yellow)">
+      <div class="card-header">
+        <span class="card-title">P1: Consolidate Drive duplicates</span>
+        <span class="badge badge-yellow">Cleanup</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Move budget/AI files from Drive root to proper locations (deliverables/ or Clients/Submersive/). Fix the 0-byte PDF. Delete test_write_check.txt. Archive the stale amuse/ subfolder.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--yellow)">
+      <div class="card-header">
+        <span class="card-title">P1: Merge friendly-black to main</span>
+        <span class="badge badge-yellow">Git hygiene</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        The worktree-level CLAUDE.md from friendly-black contains useful information architecture documentation. Merge or cherry-pick 4afaced to main, then clean up stale worktree branches.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--blue)">
+      <div class="card-header">
+        <span class="card-title">P2: Add scheduled sync task</span>
+        <span class="badge badge-blue">Automation</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Create a scheduled task that runs daily to: (1) check Drive vs local file freshness, (2) flag stale files, (3) optionally auto-pull. Use <code>create_scheduled_task</code> with cron. This prevents the sync drift that caused issues #1 and #2.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--blue)">
+      <div class="card-header">
+        <span class="card-title">P2: Create write-back enforcement hook</span>
+        <span class="badge badge-blue">Automation</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        The RUNBOOK lists "Write-Back Enforcement" as an automation candidate. Implement as a Stop hook that checks if any Drive files were read but none were written back. Emit a warning before session closes.
+      </div>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--blue)">
+      <div class="card-header">
+        <span class="card-title">P2: Fix context-selector hook</span>
+        <span class="badge badge-blue">Optimization</span>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Either remove the context-selector.sh hook (its output is ignored or redundant) or refactor it to only fire when the workspace actually has multiple context domains. Currently adds noise to every prompt across all workspaces.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">What's Working Well</div>
+  <div class="grid grid-3">
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">Session lifecycle</div>
+      <div style="font-size:12px;color:var(--text2)">/gws-session-start and /session-end skills create a clean read-context / do-work / write-back loop. The memory-status hook confirms memory availability at the start of every prompt.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">YAML data layer</div>
+      <div style="font-size:12px;color:var(--text2)">5 well-structured YAML files with clear domain separation. metadata-mapping.yaml connects outputs to sources. The /data-layer, /deliverable, and /gap-analysis skills form a complete content pipeline.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">Dual memory systems</div>
+      <div style="font-size:12px;color:var(--text2)">project-memory (explicit, searchable) + claude-mem (automatic session observer) provide both intentional knowledge capture and ambient context recall. Healthy, running, and complementary.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">Privacy guard</div>
+      <div style="font-size:12px;color:var(--text2)">PostToolUse hook fires after every Write/Edit to remind about &lt;private&gt; tags. Good defense-in-depth for sensitive financial data in the Submersive engagement.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">Drive-as-truth model</div>
+      <div style="font-size:12px;color:var(--text2)">The three-tier architecture (Drive > Local > Git) is well-documented in CLAUDE.md and enforced by the session skills. When it works, it prevents multi-source confusion.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--green)">Automation promotion ladder</div>
+      <div style="font-size:12px;color:var(--text2)">RUNBOOK.md tracks active automations and candidates with a clear 8-level promotion ladder (manual &rarr; rule &rarr; skill &rarr; hook &rarr; scheduled &rarr; plugin &rarr; agent). Good operational maturity signal.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- container -->
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
