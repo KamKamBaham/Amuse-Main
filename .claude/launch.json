@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "deck-viewer",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8090", "-d", "analysis/submersive"],
+      "port": 8090
+    },
+    {
+      "name": "devops-review",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8091"],
+      "port": 8091
+    }
+  ]
+}
