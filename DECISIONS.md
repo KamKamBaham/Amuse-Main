@@ -13,6 +13,16 @@
 
 ## Decision Log
 
+### 2026-03-12 — DevOps Review: Hook Cleanup and Automation Changes
+
+- **Decision:** Removed `context-selector` hook (UserPromptSubmit). Added `write-back-check` hook (Stop event). Created `drive-sync-check` scheduled task (daily cron).
+- **Rationale:** context-selector was redundant — hooks can't read prompt text, and workspace rules are already loaded via `.claude.md`. Write-back hook enforces Drive-as-source-of-truth by reminding to sync before session end. Scheduled sync catches drift between local files and Drive.
+- **Decided by:** Kam
+- **Follow-up:** Monitor write-back hook for false positives. Legacy `.gdoc` on AGENCY-OPS is cosmetic — clean up when convenient.
+- **Reference:** `devops-review-2026-03-10.html` (interactive dashboard), `Shared drives/Amuse/06-reporting/devops-review/`
+
+---
+
 ### 2026-03-10 — Rate Structure Confirmed for Submersive Engagement
 
 - **Decision:** Confirmed Amuse billing model for Submersive:

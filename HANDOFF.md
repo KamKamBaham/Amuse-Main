@@ -1,7 +1,7 @@
 # Submersive × Amuse — Project Handoff
 **Prepared for:** COO, Amuse Marketing (canyou@amuse.us)
 **Prepared by:** Kam Kafi (k@amuse.us) · Jee Jung (jee@amuse.us)
-**Date:** March 10, 2026
+**Date:** March 12, 2026
 **Status:** Active client engagement — ROM supplement week (numbers due to Chris by EOW March 14)
 
 ---
@@ -103,6 +103,28 @@ The tech sprint (Webflow/Klaviyo/Stripe build) is confirmed in principle but pau
 
 ---
 
+## DevOps Review (March 12, 2026)
+
+A full infrastructure audit of the Amuse workspace was completed. Interactive dashboard with findings and resolution status is on the Amuse Shared Drive.
+
+**What was done:**
+- Audited all worktrees, hooks, skills, Drive sync state, and git configuration
+- Identified 11 issues across architecture, automation, and Drive consistency
+- Resolved 10 of 11 — one remaining (legacy `.gdoc` file on AGENCY-OPS, cosmetic only)
+
+**New automations added:**
+- **write-back-check hook** (Stop event) — reminds to sync local changes back to Drive before ending a session
+- **drive-sync-check scheduled task** — daily cron comparing local files against Drive, flags drift
+
+**Removed:**
+- context-selector hook — was redundant (couldn't read prompt text; rules already loaded via `.claude.md`)
+
+**Dashboard:** `Shared drives/Amuse/06-reporting/devops-review/devops-review-2026-03-10.html`
+
+**Git note:** GitHub PAT was rotated as part of cleanup. If `git push` fails with auth errors, run `gh auth login` to re-authenticate.
+
+---
+
 ## Where Everything Lives
 
 ```
@@ -163,4 +185,4 @@ See `analysis/submersive/DATA_ARCHITECTURE.md` for the full maintenance workflow
 ---
 
 *Questions? → Kam at k@amuse.us or Jee at jee@amuse.us*
-*Last updated: March 10, 2026*
+*Last updated: March 12, 2026*

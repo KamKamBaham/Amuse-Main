@@ -1,6 +1,6 @@
 # TASKS.md — Amuse
 > Active task list for the Amuse engagement. Claude reads and updates this during work sessions.
-> *Last updated: 2026-03-10*
+> *Last updated: 2026-03-12*
 
 ---
 
@@ -31,6 +31,7 @@
 
 ## ✅ Done (this week)
 
+- [x] DevOps review completed — infrastructure audit of workspace (11 issues found, 10 resolved), interactive dashboard published to `Shared drives/Amuse/06-reporting/devops-review/`. Added write-back-check hook and drive-sync-check scheduled task. Removed redundant context-selector hook. — *2026-03-12*
 - [x] Budget planning tool built — interactive React calculator, Option A (Full Build) vs Option B (Agency Exec), with adjustable rate config and ad management line — *2026-03-10*
 - [x] Draft reply to Chris completed — covers AI resourcing model + ROM note + call ask — *2026-03-10*
 - [x] Rate structure confirmed and documented — Jee $5K base/3 tasks wk, Kam $5K min/$500hr standard, ad mgmt 15-20% separate — *2026-03-10*
